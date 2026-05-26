@@ -1,0 +1,91 @@
+{
+  "project": {
+    "name": "ff-signal-sf1",
+    "version": "1.0.0",
+    "environment": "production"
+  },
+  "symbols": {
+    "forex": [
+      "EUR/USD", "USD/JPY", "GBP/USD", "USD/CHF", "AUD/USD",
+      "USD/CAD", "NZD/USD", "EUR/GBP", "EUR/JPY", "GBP/JPY",
+      "EUR/CHF", "AUD/JPY", "GBP/CHF"
+    ],
+    "metals": ["XAU/USD"],
+    "crypto": ["BTC/USDT", "ETH/USDT", "BNB/USDT", "XRP/USDT", "SOL/USDT", "ADA/USDT"]
+  },
+  "timeframes": {
+    "all": ["1m", "5m", "15m", "30m", "1h", "2h", "4h", "1d"]
+  },
+  "providers": {
+    "forex": {
+      "primary": {
+        "name": "itick",
+        "ws_url": "wss://api-free.itick.org/forex",
+        "api_url": "https://api-free.itick.org/forex",
+        "key": "bc6ade71f8cd4afda3bfec093337e659eebcc359ab624c27965db9ea532dd297"
+      }
+    },
+    "metals": {
+      "primary": {
+        "name": "itick",
+        "ws_url": "wss://api-free.itick.org/forex",
+        "api_url": "https://api-free.itick.org/forex",
+        "key": "bc6ade71f8cd4afda3bfec093337e659eebcc359ab624c27965db9ea532dd297"
+      }
+    },
+    "crypto": {
+      "primary": {
+        "name": "binance",
+        "ws_url": "wss://stream.binance.com:9443/ws",
+        "api_url": "https://api.binance.com"
+      }
+    }
+  },
+  "mapping": {
+    "itick": {
+      "EUR/USD": "EURUSD", "USD/JPY": "USDJPY", "GBP/USD": "GBPUSD",
+      "USD/CHF": "USDCHF", "AUD/USD": "AUDUSD", "USD/CAD": "USDCAD",
+      "NZD/USD": "NZDUSD", "EUR/GBP": "EURGBP", "EUR/JPY": "EURJPY",
+      "GBP/JPY": "GBPJPY", "EUR/CHF": "EURCHF", "AUD/JPY": "AUDJPY",
+      "GBP/CHF": "GBPCHF", "XAU/USD": "XAUUSD"
+    },
+    "binance": {
+      "BTC/USDT": "btcusdt", "ETH/USDT": "ethusdt", "BNB/USDT": "bnbusdt",
+      "XRP/USDT": "xrpusdt", "SOL/USDT": "solusdt", "ADA/USDT": "adausdt"
+    }
+  },
+  "timeframe_mapping": {
+    "itick": { "1m": "1", "5m": "2", "15m": "3", "30m": "4", "1h": "5", "2h": "6", "4h": "7", "1d": "8" },
+    "binance": { "1m": "1m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "1h", "2h": "2h", "4h": "4h", "1d": "1d" }
+  },
+  "strategies": {
+    "ict": { "enabled": true, "confidence_threshold": 75, "min_risk_reward": 2.0 },
+    "vsa": { "enabled": true, "confidence_threshold": 75, "min_risk_reward": 2.0 },
+    "orderflow": { "enabled": true, "confidence_threshold": 75, "min_risk_reward": 2.0 }
+  },
+  "hybrid": {
+    "weekday_validation": 2,
+    "weekend_validation": 1,
+    "min_risk_reward": 2.0,
+    "adaptive_weights": true
+  },
+  "redis": {
+    "mode": "local",
+    "host": "localhost",
+    "port": 6379,
+    "password": "",
+    "db": 0,
+    "key_prefix": "ff_signal_sf1",
+    "ttl": { "candles": 604800, "zones": 86400, "signals": 3600 }
+  },
+  "trading": {
+    "killzone_timezone": "UTC",
+    "default_capital": 10000,
+    "max_risk_percent": 2.0
+  },
+  "monitoring": {
+    "health_check": true,
+    "metrics_port": 9090,
+    "log_level": "info"
+  }
+}
